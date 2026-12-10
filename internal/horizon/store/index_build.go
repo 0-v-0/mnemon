@@ -100,7 +100,7 @@ func (s *Store) buildDerived(ctx context.Context, rev int64, all []record, req Q
 		return nil, err
 	}
 	needEntities := req.Index.Entities || req.Index.Traversal
-	needWords := req.Index.Lexical || req.Index.Traversal
+	needWords := req.Index.Lexical || req.Index.Traversal || req.Index.Expansion
 	var tokSet map[string]bool
 	if needWords {
 		tokSet = make(map[string]bool, 64)

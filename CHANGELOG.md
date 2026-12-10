@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   pipe it in with no temporary file. A path argument keeps its meaning: `-` is
   the stdin request, and a file literally named `-` is still read from disk only
   when it exists under that name.
+- **Horizon** `index` accepts `expansion: true`: term expansion from the ten
+  best fused seeds (SAG2's local hypergraph, `arXiv:2610.22588` §3.1), one
+  lexical list per activated term, interleaved, so a multi-hop query reaches
+  records that share none of its words. `routes.expansion+` counts the records
+  no other route returned.
 
 ## [1.0.1] - 2026-12-28
 
