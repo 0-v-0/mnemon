@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Records `index` accepts `expansion: true`: term expansion from the ten best
+  fused seeds (SAG2's local hypergraph), one lexical list per activated term,
+  interleaved, so a multi-hop query reaches records that share none of its
+  words. `routes.expansion+` counts the records no other route returned.
 - `mnemon import -` reads the draft from stdin, so a generator can pipe it in
   with no temporary file. A path argument keeps its meaning (a file literally
   named `-` is still read as a file only when it exists under that name; the

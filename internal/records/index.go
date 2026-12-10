@@ -29,6 +29,10 @@ type IndexPolicy struct {
 	// Traversal adds native Smart Recall's beam search over the links from
 	// the fused seeds (recall.go).
 	Traversal bool `json:"traversal,omitempty"`
+	// Expansion adds term expansion from the fused seeds: one lexical list
+	// per activated term, interleaved (expansion.go), so records outside the
+	// pool are reached without sharing the query's words.
+	Expansion bool `json:"expansion,omitempty"`
 }
 
 func (p *IndexPolicy) UnmarshalJSON(raw []byte) error {
@@ -39,7 +43,7 @@ func (p *IndexPolicy) UnmarshalJSON(raw []byte) error {
 }
 
 func (p *IndexPolicy) Enabled() bool {
-	return p != nil && (p.Lexical || p.Entities || p.Relations || p.Temporal || p.Supersedes || p.Recency || p.Traversal)
+	return p != nil && (p.Lexical || p.Entities || p.Relations || p.Temporal || p.Supersedes || p.Recency || p.Traversal || p.Expansion)
 }
 
 func (p *IndexPolicy) Validate() error {
@@ -185,6 +189,23 @@ func (s *Store) queryIndexed(ctx context.Context, req QueryRequest) (QueryResult
 		appendRoute("traversal", route)
 		// The route's records that links reached, not anchors: real expansion.
 		info.Routes["traversal+"] = reached
+	}
+	if req.Index.Expansion {
+		// Everything the pools and traversal already returned is visited:
+		// expansion adds only records outside them, as the paper's term
+		// expansion retrieves unvisited passages.
+		visited := map[string]bool{}
+		for _, list := range lists {
+			for _, id := range list {
+				visited[id] = true
+			}
+		}
+		route, err := s.expansionRoute(ctx, index, selection, fused[:min(expansionSeeds, len(fused))], visited, query, limit)
+		if err != nil {
+			return QueryResult{}, err
+		}
+		appendRoute("expansion", route)
+		info.Routes["expansion+"] = len(route)
 	}
 	if req.Index.Supersedes && !trueValue(req.Input["history"]) && req.Input["until"] == nil {
 		appendRoute("supersedes", index.related(seeds, intent, true, limit))

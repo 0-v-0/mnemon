@@ -24,6 +24,7 @@ are unchanged. Indexes are derived in memory for an immutable, scoped selection.
 | `supersedes` | Follow explicit corrections in both directions; current queries place retained, explicitly superseded evidence behind current evidence. `input.history: true`, explicit IDs and an `until` bound retain historical ranking. |
 | `recency` | Native Smart Recall's recency anchor signal: the twenty newest records of the selection by index time (`data.eventAt`, then `date`, then `createdAt`), ties by ID. It is a seed list, fused with the base, `lexical` and `entities` lists before `relations`, `supersedes`, `temporal` and `traversal` read the seeds. |
 | `traversal` | Native Smart Recall from the twenty best fused seeds: beam search over the valid links (writer and derived-metadata links, as `relations` reads them; `supersedes` links are not traversed), multi-factor re-ranking of every record collected, and for WHY causes before effects. See below. |
+| `expansion` | Term expansion from the ten best fused seeds: the terms the seeds carry that the query does not, one lexical list per term, interleaved, reaching records that share no query word. See below. |
 
 ### Traversal
 
@@ -89,6 +90,36 @@ response's `routes` gives `traversal+`: how many of the route's records were rea
 links rather than being anchors (0 when the anchors have no traversable links). The intent
 is `input.intent` when given, else detected from `input.query`, as for `relations`. Causal and temporal links are followed in their stated direction only (native
 recall follows its edges both ways); entity and semantic links are mutual.
+
+### Expansion
+
+`expansion` ports term expansion from SAG2 (`arXiv:2610.22588`, §3.1) to this
+candidate pool. A multi-hop question reaches a record that shares no word with
+it only through a term an already-retrieved record carries, so the route keeps
+the ten best fused seeds and activates the terms they add beyond the query:
+
+- a term is one of the seed's tokens that the query does not carry, that is not
+  a stop word or a bare number, and that has at least three characters (or any
+  Han character) — the existing feedback filter;
+- its priority is `max over seeds` of the seed weight (`0.5 + 0.5 × its fused
+  RRF score ÷ the best seed's`), times `1 + log(tf in that seed)`, times
+  `log(1 + n ÷ (df + 0.5))` for the term's rarity in the selection;
+- the twenty best terms each retrieve their own list: SQLite's `bm25()` over
+  `lexical_fts` for that term alone, at most fifty records, as `match: "bm25"`
+  ranks a query;
+- the lists are interleaved — every term's first record, then every term's
+  second — and records the pools, `traversal` or an earlier term already
+  returned are skipped, up to `candidateLimit`.
+
+The route makes no model call and reads no vectors: the paper scores seeds and
+the next pool with a decision model, and here that judgement belongs to the
+caller (a memory read's Jev pass), which can search again with
+`"expansion": true`. `routes.expansion` counts the route; `routes.expansion+`
+counts how many of its records no other route returned. When the lexical index
+does not cover the selection yet the route yields nothing, the read still
+answers, and the next query expands once the background build has caught up.
+The route needs `lexical_fts` (an FTS5 store) and therefore does not exist for
+a build without it.
 
 An explicit link in `data.links` is
 `{"id":"target","version":1,"type":"causal","weight":1}`.

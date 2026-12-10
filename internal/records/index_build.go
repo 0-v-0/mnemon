@@ -125,7 +125,7 @@ func (s *Store) buildDerived(ctx context.Context, rev int64, all []record, req Q
 				}
 			}
 		}
-		if req.Index.Lexical || req.Index.Traversal {
+		if req.Index.Lexical || req.Index.Traversal || req.Index.Expansion {
 			for word := range retrieval.Tokenize(r.SearchText) {
 				index.words[word] = append(index.words[word], r.ID)
 			}
