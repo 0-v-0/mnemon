@@ -1,0 +1,34 @@
+CHANGELOG.md
+  s_b9d13e46093b59::t_67c210ffcf5deb 12-15
+internal/records/index.go
+  s_b9d13e46093b59::t_6068820000f638 46
+  s_b9d13e46093b59::t_a00a1e036f199c 193-209
+  s_b9d13e46093b59::t_5aaf074b78f94c 32-35
+internal/records/expansion_test.go
+  s_b9d13e46093b59::t_c0d7519c86d194 69-71
+  s_b9d13e46093b59::t_d7b18d03dba873 1-68,72-104
+internal/records/expansion.go
+  s_b9d13e46093b59::t_ce56760485afc9 35-37,119,123,136
+  s_b9d13e46093b59::t_a81a10e904e0b2 1-34,38-118,120-122,124-135,137-178
+internal/records/index_build.go
+  s_b9d13e46093b59::t_0e23e49d84ee1f 128
+docs/records-indexes.md
+  s_b9d13e46093b59::t_0280feb51dca71 27
+  s_b9d13e46093b59::t_2e076675b09e16 94-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6+huawei.5",
+  "base_commit_sha": "ca32dcba2d4a732379fb5e53d58e9b3a85cb674b",
+  "prompts": {},
+  "sessions": {
+    "s_b9d13e46093b59": {
+      "agent_id": {
+        "tool": "deepseek-harness",
+        "id": "session-6693d06e-cbc1-464b-901c-143f308c8871",
+        "model": "maas-deepseek-v4.1-flash-tencent-codeagent"
+      },
+      "human_author": null
+    }
+  }
+}
