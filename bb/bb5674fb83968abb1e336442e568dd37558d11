@@ -1,0 +1,22 @@
+CHANGELOG.md
+  h_c20d01481bad83 10-11,16-21
+internal/horizon/store/expansion.go
+  h_c20d01481bad83 1-178
+internal/horizon/store/expansion_test.go
+  h_c20d01481bad83 1-104
+internal/horizon/store/index.go
+  h_c20d01481bad83 31-34,45,206-222
+internal/horizon/store/index_build.go
+  h_c20d01481bad83 103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6+huawei.5",
+  "base_commit_sha": "bbbb5674fb83968abb1e336442e568dd37558d11",
+  "prompts": {},
+  "humans": {
+    "h_c20d01481bad83": {
+      "author": "0-v-0 <kduice@qq.com>"
+    }
+  }
+}
