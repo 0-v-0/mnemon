@@ -1,0 +1,26 @@
+CHANGELOG.md
+  h_c20d01481bad83 10-16
+cmd/memory/import.go
+  h_c20d01481bad83 24-33,35,43-47,52
+cmd/memory/import_test.go
+  h_c20d01481bad83 8,16-42
+docs/IMPORT.md
+  h_c20d01481bad83 13,22-28
+docs/zh/IMPORT.md
+  h_c20d01481bad83 12,21-26
+internal/memory/importdraft/draft.go
+  h_c20d01481bad83 9,94-115
+internal/memory/importdraft/draft_test.go
+  h_c20d01481bad83 95-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6+huawei.5",
+  "base_commit_sha": "84abddaa7b5525fefb2d103da0404a27a90858d2",
+  "prompts": {},
+  "humans": {
+    "h_c20d01481bad83": {
+      "author": "0-v-0 <kduice@qq.com>"
+    }
+  }
+}
